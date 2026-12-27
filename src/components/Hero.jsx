@@ -180,6 +180,14 @@ export function Hero({ loaderDone = false }) {
           <a href="#projects" className="btn-pixel btn-pixel-dark" data-magnetic>
             see my work
           </a>
+          <a
+            href="./Parth_Patil_Resume.pdf"
+            download="Parth_Patil_Resume.pdf"
+            className="btn-pixel btn-pixel-paper"
+            data-magnetic
+          >
+            download resume
+          </a>
           <a href="#contact" className="btn-pixel btn-pixel-paper" data-magnetic>
             get in touch
           </a>
