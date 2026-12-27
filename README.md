@@ -2,10 +2,10 @@
 
 A pixel-paper alpine valley developer portfolio built with **React 19 + Vite**, featuring GSAP ScrollTrigger animations, Lenis smooth scroll, a sticky 5-card project stack, and a custom 8-bit desktop pixel cursor.
 
-- **Live URL:** `https://<your-deployed-url>` *(placeholder until deployed)*
-- **Screenshot:** `public/og-image.jpg` *(placeholder hero preview — replace with a full-page screenshot after deploy)*
+- **Live URL:** [https://parthpatil-portfolio.vercel.app/](https://parthpatil-portfolio.vercel.app/)
+- **Screenshot:**
 
-![Parth Patil Portfolio Preview](./public/og-image.jpg)
+![Parth Patil Portfolio Preview](./public/preview.jpg)
 
 ## Features
 
