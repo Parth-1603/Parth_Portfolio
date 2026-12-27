@@ -1,102 +1,54 @@
-# 🌟 Portfolio Website
+# Parth Patil — Personal Portfolio (React + Vite)
 
+A pixel-paper alpine valley portfolio inspired by the aesthetic of [jalovectadeas.cz](https://jalovectadeas.cz/), rebuilt in **React 19 + Vite** with Parth Patil's real resume details, projects, and all original navigation sections.
 
+## Theme & Features
 
-## 📖 About
+- **Pixel-Paper Alpine Valley Theme**: Warm cream paper (`#f5f1e4`), deep slate ink (`#1c2431`), cerulean sky (`#8cc8f5`), grass green (`#6b911e`), sun gold (`#ffb547`), and dusk coral (`#f08a6f`).
+- **Typography**: `Jersey 15` (pixel display) + `Instrument Sans` (clean body) + `JetBrains Mono` (metadata).
+- **Custom Pixel-Art Landscapes**: Daytime alpine valley hero (`public/art/valley-day.jpg`) and warm sunset valley contact footer (`public/art/valley-sunset.jpg`).
+- **All Original Navigation Sections**: `home`, `about`, `skills`, `goals`, `projects`, `contact` inside a floating pixel-framed nav bar with a custom 8×8 pixel avatar.
+- **Pixel Grid Loading Curtain**: Crisp 12×8 cell fade-out reveal on page load.
+- **Interactive UI**: Active nav scroll tracking, responsive mobile drawer, smooth scroll reveals, one-click email copy with toast, and pixel-framed technical schematics for featured projects.
 
-My personal portfolio showcases my projects, skills, and experience as a web developer and AI & Data Science student at SIES GST. Built with modern web technologies and featuring smooth animations, this portfolio demonstrates my passion for creating innovative solutions that bridge technology and real-world problems.
+## Development
 
----
-
-## ✨ Features
-
-- 🎨 **Modern UI/UX** - Clean and professional design with gradient effects
-- 📱 **Fully Responsive** - Optimized for all devices (mobile, tablet, desktop)
-- 🎭 **Smooth Animations** - Intersection Observer API for scroll animations
-- 💼 **Project Showcase** - Interactive project cards with hover effects
-- 👤 **About Section** - Detailed information about my background and passion
-- 🛠️ **Skills Display** - Visual representation of technical proficiencies
-- 🎯 **Goals Section** - Future aspirations and objectives
-- 📧 **Contact Information** - Easy ways to get in touch
-- ⬆️ **Scroll to Top** - Convenient navigation button
-- 🎨 **Custom Scrollbar** - Styled scrollbar matching the theme
-
----
-
-## 🛠️ Technologies Used
-
-
-### Frontend
-- **HTML5** - Semantic markup and structure
-- **CSS3** - Advanced styling with gradients, animations, and flexbox/grid
-- **JavaScript ** - Interactive features and DOM manipulation
-
-### Libraries & Tools
-- **Font Awesome** - Icon library
-- **Google Fonts** - Poppins font family
-- **Intersection Observer API** - Scroll-based animations
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- A modern web browser (Chrome, Firefox, Safari, Edge)
-- Basic knowledge of HTML/CSS/JS (for customization)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Parth-1603/Parth_Portfolio
-   ```
-
-2. **Navigate to the project directory**
-   ```bash
-   cd portfolio
-   ```
-
-3. **View the portfolio**
-   
-   - open directly  `index.html`
-
----
-
-## 📂 Project Structure
-
-```
-portfolio/
-│
-├── index.html          # Main HTML file
-├── style.css           # Styling and animations
-├── app.js              # JavaScript functionality
-├── 11.jpg              # Profile image (home section)
-├── 2.jpg               # About section image
-└── README.md           # Project documentation
+```bash
+npm install
+npm run dev
 ```
 
----
+## Production Build
 
+```bash
+npm run build
+npm run preview
+```
 
-## 🌐 Sections
+## Structure
 
-1. **Home** - Hero section with profile image and introduction
-2. **About** - Personal background and passion statement
-3. **Skills** - Technical proficiencies with percentage indicators
-4. **Goals** - Future aspirations in development and AI
-5. **Projects** - Portfolio of completed work with GitHub links
-6. **Contact** - Ways to connect (Phone, Email, Social Media)
+```text
+Parth_Portfolio/
+├── public/
+│   ├── art/
+│   │   ├── valley-day.jpg      # Daytime pixel alpine valley (hero)
+│   │   └── valley-sunset.jpg   # Sunset pixel alpine valley (contact/footer)
+│   ├── 11.jpg                  # Portrait
+│   └── 2.jpg                   # Backup portrait
+├── src/
+│   ├── components/
+│   │   └── PixelArtwork.jsx    # 8x8 pixel avatar & project schematics
+│   ├── data/
+│   │   └── portfolio.js        # Resume content, projects, skills, goals, NOW_ITEMS
+│   ├── App.jsx                 # Main portfolio app
+│   ├── index.css               # Design tokens, pixel corners/frames, responsive rules
+│   └── main.jsx                # React entry point
+├── index.html
+├── package.json
+└── vite.config.js
+```
 
----
+## Remaining TODOs
 
-
-
-<div align="center">
-  
-  ### ⭐ Star this repo if you like it!
-  
-  Made with ❤️ by [Parth Patil](https://github.com/Parth-1603)
-  
-  © 2025 Parth Patil. All Rights Reserved.
-  
-</div>
+- Add GitHub / live demo URLs in `src/data/portfolio.js` for `AI Deployment Platform`, `TwinShield`, and `Green Energy Harvesting` when public.
+- Double-check phone number (`+91 70287 87909` from resume vs. `7028787908` from old portfolio).
