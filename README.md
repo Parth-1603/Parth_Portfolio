@@ -81,24 +81,13 @@ All personal info, navigation links, experience highlights, featured projects, G
 
 - To add or update a project repo link, edit the `github` field inside `FEATURED_PROJECTS` (`null` hides the button and the cursor `view` label).
 - To update your current focus, edit `NOW_ITEMS`.
-- To add a resume download, place `resume.pdf` inside `public/`.
+- To update your resume PDF, replace `public/Parth_Patil_Resume.pdf`.
 
 ## Deployment
 
-### Platform Comparison
-
-| Platform | Best For | Key Notes |
-| :--- | :--- | :--- |
-| **Vercel** | Personal Vite / React portfolios *(Recommended)* | Zero-config Vite preset, automatic preview deployments per PR, global CDN. Note: Vercel's free **Hobby** plan is strictly for **personal, non-commercial use**. |
-| **Netlify** | Static sites with built-in forms/redirects | Easy Git integration, generous static hosting, simple `_redirects` rules for SPAs. |
-| **Cloudflare Pages** | Unlimited bandwidth & edge speed | Fast global edge network with zero egress fees; great for high-traffic static builds. |
-| **GitHub Pages** | Simple repo-hosted static sites | Free directly from your GitHub repo via GitHub Actions; requires setting `base` in `vite.config.js` if deployed to a subpath (`/<repo>/`). |
-
-**Recommendation:** **Vercel** is recommended for this personal, non-commercial portfolio due to its first-class Vite preset and fast GitHub-connected deployments. *(If you ever use this site for commercial/client monetization, upgrade to Vercel Pro or use Cloudflare Pages.)*
-
 ### Step-by-Step Vercel Setup
 
-1. Push your branch (`main` after merging `release-prep`) to GitHub.
+1. Push `main` to GitHub.
 2. Go to [vercel.com](https://vercel.com), click **Add New → Project**, and import `Parth-1603/Parth_Portfolio`.
 3. Confirm the auto-detected settings:
    - **Framework Preset:** `Vite`
@@ -106,10 +95,3 @@ All personal info, navigation links, experience highlights, featured projects, G
    - **Output Directory:** `dist`
 4. Click **Deploy**.
 5. *(Optional)* Add a **Custom Domain** under **Project Settings → Domains**.
-6. After deployment, update `index.html` with your live URL:
-   - Add `<meta property="og:url" content="https://<your-live-domain>/" />`
-   - Change `og:image` to an absolute URL: `https://<your-live-domain>/og-image.jpg`
-
-## Credits
-
-- Design direction and pixel-world inspiration: [jalovectadeas.cz](https://jalovectadeas.cz) *(original artwork, layout code, and content written for this portfolio).*
