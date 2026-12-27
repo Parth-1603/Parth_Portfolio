@@ -6,6 +6,16 @@ import { gsap, ScrollTrigger } from '../hooks/gsapSetup';
 export function Header({ activeNav, menuOpen, setMenuOpen }) {
   const headerRef = useRef(null);
 
+  // Close mobile menu with Escape key for keyboard accessibility
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen, setMenuOpen]);
+
   // Hide nav on scroll down, show on scroll up (never hide while mobile menu is open)
   useEffect(() => {
     const header = headerRef.current;

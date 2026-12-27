@@ -67,6 +67,17 @@ ul {
   list-style: none;
 }
 
+/* Visible keyboard focus ring across all interactive elements */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.github-end-card a:focus-visible {
+  outline-color: var(--sun);
+}
+
 ::selection {
   background: var(--ink);
   color: var(--paper);
