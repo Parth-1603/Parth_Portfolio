@@ -626,40 +626,6 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   ORGANIZATIONS
-   ========================================================================== */
-.orgs-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.2rem;
-}
-
-.org-card {
-  background: var(--paper);
-  padding: 1.35rem 1.25rem;
-  height: 100%;
-}
-
-.org-name {
-  font-family: var(--font-pixel);
-  font-size: 1.85rem;
-  line-height: 1.05;
-  margin-bottom: 0.35rem;
-}
-
-.org-role {
-  font-weight: 600;
-  font-size: 0.92rem;
-  color: var(--ink);
-}
-
-.org-sub {
-  font-size: 0.82rem;
-  color: var(--ink-soft);
-  margin-top: 0.2rem;
-}
-
-/* ==========================================================================
    ABOUT
    ========================================================================== */
 .about-grid {
@@ -1034,8 +1000,7 @@ button:focus-visible {
   border-top: 2px solid var(--line);
 }
 
-.proj-role,
-.proj-todo {
+.proj-role {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--ink-soft);
@@ -1451,9 +1416,6 @@ body.pixel-cursor-mounted.pixel-cursor-text * {
    RESPONSIVE
    ========================================================================== */
 @media (max-width: 980px) {
-  .orgs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .about-grid,
   .project-card,
   .goals-grid,
@@ -1489,9 +1451,6 @@ body.pixel-cursor-mounted.pixel-cursor-text * {
   .stat-item:nth-child(1),
   .stat-item:nth-child(2) {
     border-bottom: 2px solid var(--line);
-  }
-  .orgs-grid {
-    grid-template-columns: 1fr;
   }
   .cert-list li {
     flex-direction: column;
