@@ -5,7 +5,8 @@ import { gsap, ScrollTrigger, useGSAP } from '../hooks/gsapSetup';
 
 const STACK_BASE_TOP = 100;
 const STACK_STEP = 16;
-const STACK_BOTTOM_BUFFER = 28;
+const STACK_BASE_TOP_MOBILE = 80;
+const STACK_STEP_MOBILE = 10;
 const TOTAL_STACK_CARDS = FEATURED_PROJECTS.length + 1; // 4 projects + 1 GitHub end card
 
 /* Purely decorative 16x5 pixel-art activity grid (NOT real contribution data, no GitHub logo) */
@@ -33,27 +34,21 @@ export function Projects() {
   const innerRefs = useRef([]);
   const dimRefs = useRef([]);
   const [canStack, setCanStack] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-  // Stack only when the tallest card fits comfortably below the fixed nav
+  // Enable sticky card stack on both desktop and mobile unless reduced motion is preferred
   useEffect(() => {
     const checkFit = () => {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const isNarrow = window.innerWidth <= 980;
-      if (prefersReduced || isNarrow) {
+      const mobile = window.innerWidth <= 980;
+      setIsMobile(mobile);
+
+      if (prefersReduced) {
         setCanStack(false);
         return;
       }
 
-      const inners = innerRefs.current.filter(Boolean);
-      if (!inners.length) {
-        setCanStack(false);
-        return;
-      }
-
-      const tallest = Math.max(...inners.map((el) => el.getBoundingClientRect().height));
-      const maxTop = STACK_BASE_TOP + STACK_STEP * (TOTAL_STACK_CARDS - 1);
-      const available = window.innerHeight - maxTop - STACK_BOTTOM_BUFFER;
-      setCanStack(tallest > 0 && tallest <= available);
+      setCanStack(true);
     };
 
     const raf = window.requestAnimationFrame(checkFit);
@@ -79,7 +74,7 @@ export function Projects() {
 
       const mm = gsap.matchMedia();
 
-      mm.add('(min-width: 981px) and (prefers-reduced-motion: no-preference)', () => {
+      const buildStackTriggers = (baseTop, step, targetScale, targetDim) => {
         const slots = slotRefs.current.filter(Boolean);
         const inners = innerRefs.current.filter(Boolean);
         const dims = dimRefs.current.filter(Boolean);
@@ -92,15 +87,15 @@ export function Projects() {
           const dimOverlay = dims[idx];
           if (!nextSlot || !cardInner || !dimOverlay) return;
 
-          const nextStickyTop = STACK_BASE_TOP + STACK_STEP * (idx + 1);
-          const triggerStart = `top ${window.innerHeight * 0.9}px`;
+          const nextStickyTop = baseTop + step * (idx + 1);
+          const triggerStart = `top ${window.innerHeight * 0.92}px`;
           const triggerEnd = `top ${nextStickyTop}px`;
 
           gsap.fromTo(
             cardInner,
             { scale: 1, transformOrigin: 'center top' },
             {
-              scale: 0.94,
+              scale: targetScale,
               ease: 'none',
               scrollTrigger: {
                 trigger: nextSlot,
@@ -116,7 +111,7 @@ export function Projects() {
             dimOverlay,
             { opacity: 0 },
             {
-              opacity: 0.14,
+              opacity: targetDim,
               ease: 'none',
               scrollTrigger: {
                 trigger: nextSlot,
@@ -130,6 +125,14 @@ export function Projects() {
         });
 
         ScrollTrigger.refresh();
+      };
+
+      mm.add('(min-width: 981px) and (prefers-reduced-motion: no-preference)', () => {
+        buildStackTriggers(STACK_BASE_TOP, STACK_STEP, 0.94, 0.14);
+      });
+
+      mm.add('(max-width: 980px) and (prefers-reduced-motion: no-preference)', () => {
+        buildStackTriggers(STACK_BASE_TOP_MOBILE, STACK_STEP_MOBILE, 0.95, 0.12);
       });
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
@@ -167,13 +170,16 @@ export function Projects() {
     { scope: stackRef }
   );
 
+  const baseTop = isMobile ? STACK_BASE_TOP_MOBILE : STACK_BASE_TOP;
+  const step = isMobile ? STACK_STEP_MOBILE : STACK_STEP;
+
   // Keyboard accessibility: never leave focus hidden behind a newer stacked card
   const handleCardFocus = (idx) => {
     if (!canStack) return;
     const slot = slotRefs.current[idx];
     if (!slot) return;
     const targetTop =
-      slot.getBoundingClientRect().top + window.scrollY - (STACK_BASE_TOP + STACK_STEP * idx);
+      slot.getBoundingClientRect().top + window.scrollY - (baseTop + step * idx);
     window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
   };
 
@@ -204,7 +210,7 @@ export function Projects() {
               style={
                 canStack
                   ? {
-                      top: `${STACK_BASE_TOP + STACK_STEP * idx}px`,
+                      top: `${baseTop + step * idx}px`,
                       zIndex: idx + 1,
                     }
                   : undefined
@@ -285,7 +291,7 @@ export function Projects() {
             style={
               canStack
                 ? {
-                    top: `${STACK_BASE_TOP + STACK_STEP * finalIdx}px`,
+                    top: `${baseTop + step * finalIdx}px`,
                     zIndex: finalIdx + 1,
                   }
                 : undefined
